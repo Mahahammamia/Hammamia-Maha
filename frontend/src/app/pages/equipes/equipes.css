@@ -1,0 +1,7 @@
+.page { max-width: 1000px; }
+
+.chip {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+  font-weight: 600;
+}
