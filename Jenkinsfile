@@ -125,6 +125,11 @@ pipeline {
                 sh 'docker push $DOCKERHUB_USR/backend-app:latest'
                 sh 'docker push $DOCKERHUB_USR/frontend-app:latest'
             }
+		                // Images de l'infrastructure (MySQL + SonarQube) publiees sur Docker Hub
+                sh 'docker tag mysql:8.0 $DOCKERHUB_USR/mysql-hammamia:8.0'
+                sh 'docker tag sonarqube:community $DOCKERHUB_USR/sonarqube-hammamia:community'
+                sh 'docker push $DOCKERHUB_USR/mysql-hammamia:8.0'
+                sh 'docker push $DOCKERHUB_USR/sonarqube-hammamia:community'
         }
 
         stage('Deploiement') {
